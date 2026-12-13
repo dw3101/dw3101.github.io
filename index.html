@@ -1364,7 +1364,8 @@ function route(){
     /* the dance floor may run wider than the text column, and a little taller than one screen */
     var W = window.innerWidth < 700 ? danceEl.parentNode.clientWidth : Math.min(1260, window.innerWidth - box.left - 28, Math.max(940, danceEl.parentNode.clientWidth));
     danceEl.style.width = Math.round(W) + "px";
-    var total = Math.max(340, Math.min(760, window.innerHeight - top - 142 + (window.innerWidth < 700 ? 0 : 120)));
+    /* on a desktop the page scrolls the floor into view, so it can use nearly the whole screen height */
+    var total = window.innerWidth < 700 ? Math.max(340, Math.min(760, window.innerHeight - top - 142)) : Math.max(420, Math.min(940, window.innerHeight - 168));
     var ar = CLIP_SHAPE[clipAt], gap = 10, ctl = 52, tiles = dset.children, n = tiles.length;
     var below = ar >= 1.3 || W < 520, sw, sh, k, size, cols, rows, x0, y0;
     if (below){
@@ -1379,7 +1380,7 @@ function route(){
     } else {
       /* tall or square clip: stage on the left at full height, tiles fill what is left on the right */
       sh = total - ctl; sw = sh * ar;
-      if (sw > W * 0.6){ sw = W * 0.6; sh = sw / ar; }
+      if (sw > W * 0.72){ sw = W * 0.72; sh = sw / ar; }
       x0 = sw + 26; y0 = 0;
       var RW = W - x0, RH = sh + ctl, best = 0;
       for (var c = 2; c <= 5; c++){
