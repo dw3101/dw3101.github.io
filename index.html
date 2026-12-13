@@ -137,6 +137,21 @@ body.dotting .hometext p{opacity:0;transition:none}
 body.is-home .homelink{display:none}
 .view[data-view="about"] .prose p:first-child{font-size:inherit;line-height:inherit;color:inherit}
 main{padding:44px 0 190px;min-width:0;max-width:700px}
+/* side quests use the whole width of the screen instead of the reading column */
+body.is-wide .shell{max-width:1320px}
+body.is-wide main{max-width:none}
+body.is-wide .comm,body.is-wide .beli,body.is-wide .reads{max-width:none}
+body.is-wide .play{max-width:min(100%,calc((100vh - 300px) * 1.78))}
+@media (min-width:1000px){
+  body.is-wide .tiles .tile{aspect-ratio:3/2}
+  body.is-wide .pokerroom{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px}
+  body.is-wide .pview img{max-height:min(560px,calc(100vh - 380px))}
+  body.is-wide .hand{height:440px}
+  body.is-wide .pcard{width:220px;left:calc(var(--i) * 92px);top:50px}
+  body.is-wide .covers{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+  body.is-wide .covers.sq{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+  body.is-wide .covers.pp{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+}
 /* a strip behind the cursor row so page content scrolls under it */
 body:not(.is-home)::after{content:"";position:fixed;left:0;right:0;bottom:0;height:128px;z-index:5;pointer-events:none;background:linear-gradient(to bottom,transparent,var(--bg) 34%)}
 .view[hidden]{display:none}
@@ -1213,6 +1228,7 @@ function route(){
     if (view === "side-quests") setAll(false, false);
     if (view !== "home" && playing) finish();
     document.body.classList.toggle("is-home", view === "home");
+    document.body.classList.toggle("is-wide", view === "side-quests" || view === "quest");
     views.forEach(function(el){ el.hidden = el.getAttribute("data-view") !== view; });
     if (!danceEl.hidden && view === "quest"){
       shapeStage();
@@ -1346,7 +1362,7 @@ function route(){
     if (!danceEl.parentNode.clientWidth) return;
     var box = danceEl.getBoundingClientRect(), top = box.top + window.scrollY;
     /* the dance floor may run wider than the text column, and a little taller than one screen */
-    var W = window.innerWidth < 700 ? danceEl.parentNode.clientWidth : Math.min(940, window.innerWidth - box.left - 28);
+    var W = window.innerWidth < 700 ? danceEl.parentNode.clientWidth : Math.min(1260, window.innerWidth - box.left - 28, Math.max(940, danceEl.parentNode.clientWidth));
     danceEl.style.width = Math.round(W) + "px";
     var total = Math.max(340, Math.min(760, window.innerHeight - top - 142 + (window.innerWidth < 700 ? 0 : 120)));
     var ar = CLIP_SHAPE[clipAt], gap = 10, ctl = 52, tiles = dset.children, n = tiles.length;
@@ -1366,9 +1382,9 @@ function route(){
       if (sw > W * 0.6){ sw = W * 0.6; sh = sw / ar; }
       x0 = sw + 26; y0 = 0;
       var RW = W - x0, RH = sh + ctl, best = 0;
-      for (var c = 2; c <= 4; c++){
+      for (var c = 2; c <= 5; c++){
         var r = Math.ceil(n / c), sz = Math.min((RW - (c - 1) * gap) / c, (RH - (r - 1) * gap) / r);
-        if (sz > best){ best = sz; cols = c; }
+        if (sz >= best - 0.5){ best = Math.max(best, sz); cols = c; }
       }
       size = best; rows = Math.ceil(n / cols);
     }
