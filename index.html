@@ -430,6 +430,10 @@ h2 + .works{margin-top:-6px}
 }
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Epilogue:ital,wght@1,900&display=swap" rel="stylesheet">
+<script>
+/* on the hosted site: if a newer build has been published than the one this browser saved, load the new one */
+(function(){var B="1797196989";if(B.charAt(0)==="_")return;try{fetch("version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():B;}).then(function(v){v=(v||"").trim();if(v&&v!==B&&location.search.indexOf("v="+v)<0)location.replace(location.pathname+"?v="+v+location.hash);}).catch(function(){});}catch(e){}})();
+</script>
 </head>
 <body>
 <canvas id="stage" role="img" aria-label="Agent cursors tile the page with coloured triangles and rectangles"></canvas>
@@ -1280,9 +1284,9 @@ function route(){
   /* side quests: tiles that flip, then open their own page. Edit the text here; add photo:"file.jpg" to show a picture on the back */
   var QUESTS = [
     {c:"quests",   name:"dance",        title:"Dance",        text:"The intensity I bring to my work shows up in how I dance."},
+    {c:"about",    name:"reads",        title:"Reads",        text:"Sci-fi, Substack, books on thinking, and research papers."},
     {c:"markets",  name:"poker",        title:"Poker",        text:"Decisions with incomplete information, for fun."},
     {c:"research", name:"community",    title:"Community",    text:"CORE, and the clubs and people I build with on campus."},
-    {c:"about",    name:"reads",        title:"Reads",        text:"Sci-fi, Substack, books on thinking, and research papers."},
     {c:"writing",  name:"beli",         title:"Beli",         text:"Where I rank every restaurant from my NYC food crawls."},
     {c:"builder",  name:"hackathons",   title:"Hackathons",   text:"3× hackathon winner. Favourite project: Nostalgia AR."}
   ];
